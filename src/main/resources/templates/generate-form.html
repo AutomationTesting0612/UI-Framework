@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Test Case Generator & Executor</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f4f7f9;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      margin-top: 50px;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      width: 600px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 25px;
+    }
+
+    form label {
+      display: block;
+      margin-bottom: 15px;
+      font-weight: 500;
+      color: #34495e;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      box-sizing: border-box;
+      transition: border-color 0.3s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #3498db;
+      outline: none;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 150px;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      background: #3498db;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #2980b9;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h2>⚡ Test Case Manager</h2>
+
+  <!-- Dropdown -->
+  <label>Select Action</label>
+  <select id="actionSelector" onchange="toggleForms()">
+    <option value="">-- Select --</option>
+    <option value="generate">Generate TestCase</option>
+    <option value="execute">Execute TestCase</option>
+  </select>
+
+  <!-- Generate TestCase Form -->
+  <form id="generateForm" class="hidden" th:action="@{/generate/from-html-java}" method="post">
+    <h3>⬇️ Generate Steps JSON</h3>
+    <label>URL
+      <input type="text" name="url" required>
+    </label>
+
+    <label>Feature Name
+      <input type="text" name="featureName" required>
+    </label>
+
+    <label>Email
+      <input type="email" name="email">
+    </label>
+
+    <label>Password
+      <input type="password" name="password">
+    </label>
+
+    <label>Subject
+      <input type="text" name="subject">
+    </label>
+
+    <label>Browser
+      <input type="text" name="browser" value="chrome">
+    </label>
+
+    <label>
+      <input type="checkbox" name="useLLM" value="true"> Use LLM for XPath
+    </label>
+
+    <label>HTML Source
+      <textarea name="html"></textarea>
+    </label>
+
+    <button type="submit">Generate & Download JSON</button>
+  </form>
+
+  <!-- Execute TestCase Form -->
+  <form id="executeForm" class="hidden" method="post" enctype="multipart/form-data" action="/generate/execute">
+    <h3>⬆️ Execute Test Case</h3>
+    <label for="file">Upload Test Case File:</label>
+    <input type="file" id="file_1" name="file" required />
+    <button type="submit">Execute</button>
+  </form>
+</div>
+
+<!-- ✅ Success message + Download link -->
+<div th:if="${reportAvailable}" class="alert-success">
+  ✅ Execution Completed —
+  <a th:href="@{/generate/report/download}" class="btn">⬇️ Download Extent Report</a>
+</div>
+
+<!-- ❌ Error message -->
+<div th:if="${error}" class="alert-error">
+  <p th:text="${error}"></p>
+</div>
+
+<script>
+  function toggleForms() {
+    let selector = document.getElementById("actionSelector").value;
+    document.getElementById("generateForm").classList.add("hidden");
+    document.getElementById("executeForm").classList.add("hidden");
+
+    if (selector === "generate") {
+      document.getElementById("generateForm").classList.remove("hidden");
+    } else if (selector === "execute") {
+      document.getElementById("executeForm").classList.remove("hidden");
+    }
+  }
+</script>
+</body>
+</html>

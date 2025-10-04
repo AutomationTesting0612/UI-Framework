@@ -1,0 +1,20 @@
+{
+  "report" : null,
+  "feature_data_list" : [ {
+    "url" : "https://www.google.com/",
+    "feature_name" : "Login Page",
+    "email" : "",
+    "password" : "",
+    "browser" : "chrome",
+    "subject" : "",
+    "datasets" : {
+      "1" : [ {
+        "srno" : 1,
+        "action" : "noop",
+        "xpath" : "",
+        "value" : "",
+        "label" : "No actionable elements found"
+      } ]
+    }
+  } ]
+}

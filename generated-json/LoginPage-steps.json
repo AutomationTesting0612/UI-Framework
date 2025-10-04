@@ -1,0 +1,14 @@
+{
+  "report" : null,
+  "feature_data_list" : [ {
+    "url" : "https://www.facebook.com/",
+    "feature_name" : "LoginPage",
+    "email" : "",
+    "password" : "",
+    "browser" : "chrome",
+    "subject" : "",
+    "datasets" : {
+      "1" : [ ]
+    }
+  } ]
+}
